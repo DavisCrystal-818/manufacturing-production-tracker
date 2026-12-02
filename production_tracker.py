@@ -10,6 +10,7 @@
 
 import csv
 import re
+import math
 #--------------------
 
 
@@ -117,6 +118,120 @@ def show_menu(username):
     choice = input("\nSelect an option (1-5): ").strip()
 
     return choice
+# --------------------------------------------------
+
+
+# Production Managment Operationgs: (View production Jobs, Displays existing production records, and total job count.)
+ 
+# VIEW JOBS
+def view_jobs(jobs):
+    print("\n" + "=" * 60)
+    print("CURRENT PRODUCTION JOBS")
+    print("=" * 60)
+
+    if not jobs:
+        print("No production jobs found.")
+        return
+
+    for job in jobs:
+        print(f"\nJob Number: {job.job_number}")
+        print(f"Part Name: {job.part_name}")
+        print(f"Production Hours: {job.production_hours}")
+        print(f"Status: {job.status}")
+        print(f"Last Modified By: {job.last_modified_by}")
+        print("-" * 60)
+
+    print(f"\nTotal Production Jobs: {len(jobs)}")
+
+# ADD JOBS
+def add_job(jobs, username):
+    print("\n" + "=" * 60)
+    print("ADD PRODUCTION JOB")
+    print("=" * 60)
+
+    while True:
+        job_number = input("Enter job number (or CANCEL): ").strip().upper()
+
+        if job_number == "CANCEL":
+            print("Add production job cancelled.")
+            return
+
+        elif not job_number:
+            print("Job number cannot be blank.")
+
+        elif any(job.job_number.upper() == job_number for job in jobs):
+            print("Job number already exists.")
+
+        else:
+            break
+        
+    # Collect and validate part name
+    while True:
+        part_name = input("Enter part name (or CANCEL): ").strip()
+
+        if part_name.upper() == "CANCEL":
+            print("Add production job cancelled.")
+            return
+
+        elif not part_name:
+            print("Part name cannot be blank.")
+
+        else:
+            break    
+
+    # Collect and validate production hours
+    while True:
+        hours_input = input("Enter production hours (or CANCEL): ").strip()
+
+        if hours_input.upper() == "CANCEL":
+            print("Add production job cancelled.")
+            return
+
+        try:
+            production_hours = float(hours_input)
+
+            if not math.isfinite(production_hours) or production_hours < 0:
+                print("Enter a real number that is not negative.")
+
+            else:
+                break
+
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+    # Collect and validate job status
+    while True:
+        status = input("Enter status (Open/Closed or CANCEL): ").strip().title()
+
+        if status == "Cancel":
+            print("Add production job cancelled.")
+            return
+
+        elif status not in ["Open", "Closed"]:
+            print("Invalid status. Please enter Open or Closed.")
+
+        else:
+            break
+
+     # Create new production job object
+    new_job = ProductionJob(
+        job_number,
+        part_name,
+        production_hours,
+        status,
+        username)
+
+     # Add new job to the existing jobs list
+    jobs.append(new_job)
+
+    # Save updated production records to CSV
+    save_jobs(jobs)
+
+    # Confirm successful entry
+    print(f"\nProduction job {job_number} added successfully!")
+
+
+# --------------------------------------------------
 
 # Main Program and Option Operations (controls program startup and menu options)
 def main():
@@ -127,10 +242,10 @@ def main():
         choice = show_menu(username)
 
         if choice == "1":
-            print("View Production Jobs")
+            view_jobs(jobs)
 
         elif choice == "2":
-            print("Add Production Job")
+            add_job(jobs, username)
 
         elif choice == "3":
             print("Search Production Jobs")
@@ -146,6 +261,7 @@ def main():
             print("Invalid selection. Please try again.")
 
 # --------------------------------------------------
+
 
 # Program Entry Point
 if __name__ == "__main__":
