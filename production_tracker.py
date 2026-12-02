@@ -75,7 +75,78 @@ def save_jobs(jobs):
                 "production_hours": job.production_hours, 
                 "status": job.status, 
                 "last_modified_by": job.last_modified_by})
- # -----------------------------------------------------------------------------------------
+# -----------------------------------------------------------------------------------------
 
 
 
+# The Welcome Screen (Displays the welcome message and asks for the users name)
+
+def welcome_screen():
+    print("=" * 60)
+    print("MANUFACTURING PRODUCTION TRACKER")
+    print("=" * 60)
+
+    input("Press enter to continue")
+    username = input("Enter your name: ").strip()
+
+    while not username:
+        print("user name can not be blank.")
+        username = input("Enter your name: ").strip()
+
+    print(f"\nWelcome, {username}!")
+    return username
+# ---------------------------------------------------------------------------------
+
+
+
+
+# Main Menu (Displays avaiable menu options and returns user selection)
+
+def show_menu(username):
+    print("\n" + "=" * 60)
+    print("MANUFACTURING PRODUCTION TRACKER")
+    print(f"Current User: {username}")
+    print("=" * 60)
+
+    print("1. View Production Jobs")
+    print("2. Add Production Job")
+    print("3. Search Production Jobs")
+    print("4. Update Production Job")
+    print("5. Exit")
+
+    choice = input("\nSelect an option (1-5): ").strip()
+
+    return choice
+
+# Main Program and Option Operations (controls program startup and menu options)
+def main():
+    jobs = load_jobs()
+    username = welcome_screen()
+
+    while True:
+        choice = show_menu(username)
+
+        if choice == "1":
+            print("View Production Jobs")
+
+        elif choice == "2":
+            print("Add Production Job")
+
+        elif choice == "3":
+            print("Search Production Jobs")
+
+        elif choice == "4":
+            print("Update Production Job")
+
+        elif choice == "5":
+            print(f"\nGoodbye, {username}!")
+            break
+
+        else:
+            print("Invalid selection. Please try again.")
+
+# --------------------------------------------------
+
+# Program Entry Point
+if __name__ == "__main__":
+    main()
