@@ -1,3 +1,13 @@
 job_number,part_name,production_hours,status,last_modified_by
 JOB-1001,Panel Assembly,12.5,Open,User01
 JOB-1002,Door Assembly,8.5,Open,Crystal
+JOB-1003,Control Panel,12.5,Open,User01
+JOB-1004,Access Door,8.75,Closed,User02
+JOB-1005,Motor Mount,4.25,Open,Crystal
+JOB-1006,Support Frame,16.5,Open,User01
+JOB-1007,Electrical Panel,7.25,Closed,User02
+JOB-1008,Safety Guard,3.5,Open,User03
+JOB-1009,Inspection Door,9.75,Closed,Justin
+JOB-1010,Mounting Bracket,2.5,Open,User02
+JOB-1011,Side Panel,11.25,Open, Justin
+JOB-1012,Base Assembly,24.5,Closed,User01

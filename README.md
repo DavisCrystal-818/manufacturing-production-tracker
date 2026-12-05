@@ -203,6 +203,8 @@ covered in CSC121:
   to refresh my memory and apply what I learned throughout
   the semester.
 
+- Allowed co-worker of Computer Science Major to check my work and help me with troubleshooting errors, Justin Trim.
+
 ## Learning Resources
 
 - GitHub Documentation - Building and Testing Python
