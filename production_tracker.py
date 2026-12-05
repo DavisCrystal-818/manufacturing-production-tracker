@@ -8,12 +8,11 @@
 import csv
 import re
 import math
-#--------------------
-
-
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
 # Production Job Class
+
 
 class ProductionJob:
     def __init__(self, job_number, part_name, production_hours, status, last_modified_by):
@@ -23,9 +22,11 @@ class ProductionJob:
         self.status = status
         self.last_modified_by = last_modified_by
 
-# -----------------------------------------------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 
 # CSV File Operations
+
 CSV_FILE = "production_jobs.csv"
 
 # Load Jobs
@@ -389,6 +390,23 @@ def update_job(jobs, username):
 
         # Exits the loop once a valid status is entered
         break
+
+# Apply and check changes to the selected production job
+
+    # Replaces the original production hours with the new hours
+    selected_job.production_hours = new_hours
+
+    # Replaces the original status with the new status
+    selected_job.status = new_status
+
+    # Records the username of the person modifying the record
+    selected_job.last_modified_by = username
+
+    # Saves all production records to the CSV file
+    save_jobs(jobs)
+
+    # Confirms that the production job was successfully updated
+    print(f"\nProduction job {selected_job.job_number} updated successfully.")
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
