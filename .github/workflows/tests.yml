@@ -1,0 +1,40 @@
+# Manufacturing Production Tracker - Continuous Integration
+# Automatically performs quality control testing through GitHub
+
+name: Production Tracker Tests
+
+# Determines when GitHub should execute the tests
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main]
+
+# Acts as an SOP (Standard Operation Procedures) for GitHub to follow.
+jobs:
+  test:
+
+    # Provides a virtual computer for testing and makes sure that my program works outside of windows. However, does not gurantee that the program will work on every operating system.
+    # I remember this being a concern. It may work here but not other computers or systems
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Downloads our project files from GitHub
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Sets up the Python environment
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      # Installs the required software
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      # Performs all automated quality control tests
+      - name: Run automated tests
+        run: python -m pytest -v
